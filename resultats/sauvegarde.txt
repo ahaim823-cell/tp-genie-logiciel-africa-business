@@ -1,0 +1,6 @@
+fichier	africa_business_20261204_1757.sql
+taille_octets	114665
+sha256	55b39f6d07cf67222cf87e85f076301d6cb16cb770e215357d97ec05aa3a49d5
+objets	11 procédures, 8 déclencheurs, 6 vues restaurés
+tables_comparees	17
+tables_identiques	17

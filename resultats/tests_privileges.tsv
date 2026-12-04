@@ -1,0 +1,25 @@
+acteur	action	attendu	obtenu	verdict	message
+dg_hounkpatin	Consulter la situation financière	autorisé	autorisé	CONFORME	15744040.00
+dg_hounkpatin	Modifier un prix (refusé : lecture seule)	refusé	refusé	CONFORME	ERROR 1142 (42000) at line 1: UPDATE command denied to user 'dg_hounkpatin'@'localhost' for table 'produit'
+ach_adjovi	Approuver sa propre commande > 2 000 000 FCFA (refusé : H6)	refusé	refusé	CONFORME	ERROR 1370 (42000) at line 1: execute command denied to user 'ach_adjovi'@'localhost' for routine 'africa_busi
+dg_hounkpatin	Approuver une commande > 2 000 000 FCFA (H6)	autorisé	autorisé	CONFORME	APPROUVEE
+com_dossou	Consulter le catalogue de vente	autorisé	autorisé	CONFORME	26
+com_dossou	Lire le prix d'achat (refusé : marge confidentielle)	refusé	refusé	CONFORME	ERROR 1143 (42000) at line 1: SELECT command denied to user 'com_dossou'@'localhost' for column 'prix_achat' i
+com_dossou	Créer une vente par procédure	autorisé	autorisé	CONFORME	1
+com_dossou	Modifier le stock directement (refusé)	refusé	refusé	CONFORME	ERROR 1142 (42000) at line 1: UPDATE command denied to user 'com_dossou'@'localhost' for table 'produit'
+com_dossou	Supprimer un client (refusé)	refusé	refusé	CONFORME	ERROR 1142 (42000) at line 1: DELETE command denied to user 'com_dossou'@'localhost' for table 'client'
+com_dossou	Lire les paiements (refusé)	refusé	refusé	CONFORME	ERROR 1142 (42000) at line 1: SELECT command denied to user 'com_dossou'@'localhost' for table 'paiement'
+ach_adjovi	Consulter les fournisseurs	autorisé	autorisé	CONFORME	6
+ach_adjovi	Enregistrer une vente (refusé)	refusé	refusé	CONFORME	ERROR 1370 (42000) at line 1: execute command denied to user 'ach_adjovi'@'localhost' for routine 'africa_busi
+mag_kpossou	Consulter l'état du stock	autorisé	autorisé	CONFORME	5
+mag_kpossou	Modifier un prix de vente (refusé)	refusé	refusé	CONFORME	ERROR 1143 (42000) at line 1: UPDATE command denied to user 'mag_kpossou'@'localhost' for column 'prix_vente' 
+cpt_tossou	Consulter les factures non soldées	autorisé	autorisé	CONFORME	26
+cpt_tossou	Modifier un paiement (refusé : droit + déclencheur)	refusé	refusé	CONFORME	ERROR 1142 (42000) at line 1: UPDATE command denied to user 'cpt_tossou'@'localhost' for table 'paiement'
+cpt_tossou	Encaisser au-delà du reste dû (refusé)	refusé	refusé	CONFORME	ERROR 1644 (45000) at line 1: Paiement refusé : reste dû = 0.00 FCFA
+rh_gbaguidi	Consulter les employés	autorisé	autorisé	CONFORME	9
+rh_gbaguidi	Lire les mots de passe applicatifs (refusé)	refusé	refusé	CONFORME	ERROR 1142 (42000) at line 1: SELECT command denied to user 'rh_gbaguidi'@'localhost' for table 'compte_utilis
+rh_gbaguidi	Lire les ventes (refusé)	refusé	refusé	CONFORME	ERROR 1142 (42000) at line 1: SELECT command denied to user 'rh_gbaguidi'@'localhost' for table 'vente'
+adm_zinsou	Administrer la base (créer un index)	autorisé	autorisé	CONFORME	
+root	Créer un compte avec le mot de passe « azerty » (refusé)	refusé	refusé	CONFORME	ERROR 1819 (HY000) at line 1: Your password does not satisfy the current policy requirements
+com_dossou	Se connecter sans chiffrement TLS (refusé)	refusé	refusé	CONFORME	ERROR 1045 (28000): Access denied for user 'com_dossou'@'localhost' (using password: YES)
+com_soglo	Se connecter avec le bon mot de passe après 3 échecs (compte verrouillé)	refusé	refusé	CONFORME	ERROR 3955 (HY000): Access denied for user 'com_soglo'@'localhost'. Account is blocked for 1 day(s) (1 day(s) 

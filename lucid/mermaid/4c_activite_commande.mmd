@@ -1,0 +1,61 @@
+flowchart TD
+    i(( ))
+    a1("<i>(Agent des achats)</i><br/>Créer la commande<br/>(statut BROUILLON)")
+    a2("<i>(Agent des achats)</i><br/>Choisir le fournisseur")
+    m1{" "}
+    a3("<i>(Agent des achats)</i><br/>Ajouter une ligne :<br/>produit et quantité")
+    q1{"le fournisseur<br/>propose ce produit ?"}
+    a4("<i>(Agent des achats)</i><br/>Ligne refusée :<br/>produit non proposé")
+    a5("<i>(Système)</i><br/>Appliquer le prix fournisseur,<br/>recalculer le total")
+    m2{" "}
+    q2{"autre<br/>produit ?"}
+    q3{"montant ><br/>2 000 000 FCFA ?"}
+    q4{"<i>(Directeur général)</i><br/>approuver ?"}
+    a10("<i>(Directeur général)</i><br/>Annuler la commande<br/>(statut ANNULEE)")
+    f1(("●"))
+    m3{" "}
+    a6("<i>(Agent des achats)</i><br/>Envoyer le bon de commande<br/>(statut ENVOYEE)")
+    m4{" "}
+    a7("<i>(Fournisseur)</i><br/>Confirmer la commande<br/>et livrer")
+    q5{"livrée à la<br/>date prévue ?"}
+    a9("<i>(Agent des achats)</i><br/>Relancer le fournisseur")
+    a8("<i>(Magasinier)</i><br/>Approvisionner<br/>le stock ⋔")
+    f2(("●"))
+
+    i --> a1 --> a2 --> m1
+    m1 --> a3 --> q1
+    q1 -->|"[non]"| a4
+    q1 -->|"[oui]"| a5
+    a4 --> m2
+    a5 --> m2
+    m2 --> q2
+    q2 -->|"[oui]"| m1
+    q2 -->|"[non]"| q3
+    q3 -->|"[oui]"| q4
+    q3 -->|"[non]"| m3
+    q4 -->|"[oui] sp_approuver_commande : statut APPROUVEE"| m3
+    q4 -->|"[non]"| a10
+    a10 --> f1
+    m3 --> a6 --> m4
+    m4 --> a7 --> q5
+    q5 -->|"[non]"| a9
+    q5 -->|"[oui]"| a8
+    a9 --> m4
+    a8 --> f2
+
+    classDef achats fill:#EAF1FB,stroke:#1F4E79,stroke-width:1.6px,color:#0B1F3A
+    classDef systeme fill:#EEF0F4,stroke:#4A5568,stroke-width:1.6px,color:#0B1F3A
+    classDef fournisseur fill:#E8F5EC,stroke:#2E7D4F,stroke-width:1.6px,color:#0B1F3A
+    classDef magasinier fill:#FDEEE3,stroke:#B5651D,stroke-width:1.6px,color:#0B1F3A
+    classDef dg fill:#F1E8F8,stroke:#6B3FA0,stroke-width:1.6px,color:#0B1F3A
+    classDef losange fill:#FFF4D6,stroke:#C9A227,stroke-width:1.6px,color:#0B1F3A
+    classDef debut fill:#0B1F3A,stroke:#0B1F3A,color:#ffffff
+    classDef fin fill:#ffffff,stroke:#0B1F3A,stroke-width:3px,color:#0B1F3A
+    class a1,a2,a3,a4,a6,a9 achats
+    class a5 systeme
+    class a7 fournisseur
+    class a8 magasinier
+    class a10,q4 dg
+    class q1,q2,q3,q5,m1,m2,m3,m4 losange
+    class i debut
+    class f1,f2 fin

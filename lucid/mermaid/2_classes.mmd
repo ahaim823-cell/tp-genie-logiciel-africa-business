@@ -1,0 +1,159 @@
+%% Figure 3 — Diagramme de classes (attributs, méthodes, associations, multiplicités, compositions et héritage)
+%% Légende de la figure : *-- composition (la partie disparaît avec le tout) · o-- agrégation · <|-- héritage · --> navigabilité · multiplicités · - privé, + public
+classDiagram
+    class Service {
+        -codeService : String
+        -libelle : String
+        -responsabilites : String
+        +listerEmployes() Employe[*]
+    }
+    class Employe {
+        <<abstract>>
+        -matricule : String
+        -nom : String
+        -prenoms : String
+        -adresse : String
+        -telephone : String
+        -fonction : String
+        -dateEmbauche : Date
+        +seConnecter(login, mdp) Boolean
+        +modifierCoordonnees() void
+    }
+    class CompteUtilisateur {
+        -login : String
+        -motDePasseHache : String
+        -role : Role
+        -actif : Boolean
+        -echecsConnexion : int
+        +authentifier(mdp) Boolean
+        +bloquer() void
+    }
+    class Fournisseur {
+        -raisonSociale : String
+        -contact : String
+        -telephone : String
+        -pays : String
+        +produitsProposes() Produit[*]
+    }
+    class CommandeFournisseur {
+        -numero : String
+        -dateCommande : Date
+        -datePrevue : Date
+        -statut : StatutCommande
+        +ajouterLigne(produit, qte) void
+        +approuver() void [DG, H6]
+        +envoyer() void
+        +montantTotal() Decimal
+    }
+    class Comptable {
+        +encaisser(facture, montant, mode) Paiement
+    }
+    class Commercial {
+        +rechercherClient(tel) Client
+        +enregistrerVente(client) Vente
+    }
+    class Magasinier {
+        +receptionner(cde, produit, qte) void
+        +inventorier(produit, qte) void
+    }
+    class AgentAchats {
+        +creerCommande(fournisseur) CommandeFournisseur
+    }
+    class Client {
+        -codeClient : String
+        -typeClient : TypeClient
+        -nom : String
+        -telephone : String
+        -ifu : String
+        +historiqueAchats() Vente[*]
+        +totalAchats() Decimal
+    }
+    class Vente {
+        -numero : String
+        -dateVente : DateTime
+        -statut : StatutVente
+        +ajouterLigne(produit, qte) void
+        +valider() Facture
+        +annuler() void
+        +montantHT() Decimal
+    }
+    class LigneVente {
+        -quantite : int
+        -prixUnitaire : Decimal
+        -tauxRemise : Decimal
+        +sousTotal() Decimal
+    }
+    class Produit {
+        -reference : String
+        -designation : String
+        -prixAchat : Decimal
+        -prixVente : Decimal
+        -quantiteStock : int
+        -seuilAlerte : int
+        +estDisponible(qte) Boolean
+        +retirerDuStock(qte) void
+        +ajouterAuStock(qte) void
+        +estSousLeSeuil() Boolean
+    }
+    class LigneCommande {
+        -quantiteCommandee : int
+        -quantiteRecue : int
+        -prixUnitaire : Decimal
+        +resteALivrer() int
+    }
+    class Paiement {
+        -datePaiement : DateTime
+        -montant : Decimal
+        -mode : ModePaiement
+        -reference : String
+        +enregistrer() void
+    }
+    class Facture {
+        -numero : String
+        -dateFacture : DateTime
+        -dateEcheance : Date
+        -montantHT : Decimal
+        -tauxTVA : Decimal
+        -montantTTC : Decimal
+        -statut : StatutFacture
+        +calculerMontants() void
+        +resteDu() Decimal
+        +imprimer() void
+    }
+    class MouvementStock {
+        -dateMouvement : DateTime
+        -type : TypeMouvement
+        -quantite : int
+        -stockApres : int
+        -motif : String
+    }
+    class Categorie {
+        -libelle : String
+    }
+
+    %% Héritage (triangle creux sur Employe)
+    Employe <|-- Comptable
+    Employe <|-- Commercial
+    Employe <|-- Magasinier
+    Employe <|-- AgentAchats
+
+    %% Agrégation et compositions (losange côté « tout »)
+    Service "1" o-- "1..*" Employe : regroupe
+    Vente "1" *-- "1..*" LigneVente : comporte
+    Vente "1" *-- "0..1" Facture : donne lieu à
+    CommandeFournisseur "1" *-- "1..*" LigneCommande : contient
+
+    %% Associations (--> : navigabilité)
+    Employe "1" -- "0..1" CompteUtilisateur : possède
+    Client "1" -- "0..*" Vente : effectue
+    Commercial "1" -- "0..*" Vente : réalise
+    LigneVente "0..*" --> "1" Produit : concerne
+    Facture "1" -- "0..*" Paiement : réglée par
+    Comptable "1" -- "0..*" Paiement : encaisse
+    Magasinier "1" -- "0..*" MouvementStock : enregistre
+    Produit "1" -- "0..*" MouvementStock : trace
+    Produit "0..*" -- "1" Categorie : classe
+    Fournisseur "1..*" -- "0..*" Produit : propose
+    Fournisseur "1" -- "0..*" CommandeFournisseur : reçoit
+    AgentAchats "1" -- "0..*" CommandeFournisseur : émet
+    LigneCommande "0..*" --> "1" Produit : porte sur

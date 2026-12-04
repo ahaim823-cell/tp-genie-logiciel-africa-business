@@ -1,0 +1,48 @@
+flowchart TD
+    i(( ))
+    a1("<i>(Client)</i><br/>Se présenter avec le n° de<br/>facture et le règlement")
+    a2("<i>(Comptable)</i><br/>Rechercher la facture")
+    a3("<i>(Système)</i><br/>Afficher montant TTC,<br/>déjà payé et reste dû")
+    q1{"facture soldée<br/>ou annulée ?"}
+    a4("<i>(Comptable)</i><br/>Informer le client<br/>(rien à encaisser)")
+    f1(("●"))
+    m1{" "}
+    a5("<i>(Comptable)</i><br/>Saisir le montant et le mode<br/>(espèces, Mobile Money,<br/>chèque, virement, carte)")
+    q2{"mode ≠<br/>espèces ?"}
+    a6("<i>(Comptable)</i><br/>Saisir la référence<br/>de la transaction")
+    m2{" "}
+    q3{"montant ≤<br/>reste dû ?"}
+    a7("<i>(Système)</i><br/>Refuser le montant :<br/>afficher le reste dû")
+    a8("<i>(Système)</i><br/>Enregistrer le paiement")
+    a9("<i>(Système)</i><br/>Mettre à jour le statut :<br/>PAYEE ou PARTIELLEMENT_PAYEE")
+    a10("<i>(Système)</i><br/>Journaliser l'opération<br/>(qui, quand, combien)")
+    a11("<i>(Comptable)</i><br/>Imprimer le reçu")
+    a12("<i>(Client)</i><br/>Remettre le reçu au client")
+    f2(("●"))
+
+    i --> a1 --> a2 --> a3 --> q1
+    q1 -->|"[oui]"| a4
+    a4 --> f1
+    q1 -->|"[non]"| m1
+    a7 --> m1
+    m1 --> a5 --> q2
+    q2 -->|"[oui]"| a6
+    q2 -->|"[non]"| m2
+    a6 --> m2
+    m2 --> q3
+    q3 -->|"[non]"| a7
+    q3 -->|"[oui]"| a8
+    a8 --> a9 --> a10 --> a11 --> a12 --> f2
+
+    classDef client fill:#E8F5EC,stroke:#2E7D4F,stroke-width:1.6px,color:#0B1F3A
+    classDef comptable fill:#EAF1FB,stroke:#1F4E79,stroke-width:1.6px,color:#0B1F3A
+    classDef systeme fill:#EEF0F4,stroke:#4A5568,stroke-width:1.6px,color:#0B1F3A
+    classDef losange fill:#FFF4D6,stroke:#C9A227,stroke-width:1.6px,color:#0B1F3A
+    classDef debut fill:#0B1F3A,stroke:#0B1F3A,color:#ffffff
+    classDef fin fill:#ffffff,stroke:#0B1F3A,stroke-width:3px,color:#0B1F3A
+    class a1,a12 client
+    class a2,a4,a5,a6,a11 comptable
+    class a3,a7,a8,a9,a10 systeme
+    class q1,q2,q3,m1,m2 losange
+    class i debut
+    class f1,f2 fin

@@ -1,0 +1,26 @@
+{
+  "depot": null,
+  "diagrammes": {
+    "classes": {
+      "url": "https://lucid.app/lucidchart/1ab3fb49-4b83-4a70-b810-0a1ad63fecdf/edit?view_items=rlES79UyrhoO&page=0_0&invitationId=inv_18a1a54b-d47c-4244-86cd-68103f424023"
+    },
+    "sequence": {
+      "url": "https://lucid.app/lucidchart/a730f898-fdcc-4692-93e4-c2acb6bd4ddb/edit?viewport_loc=-116%2C-255%2C2113%2C1118%2C0_0&invitationId=inv_08d39384-fa22-44f3-80ba-858298214f66"
+    },
+    "composants": {
+      "url": "https://lucid.app/lucidchart/d5ea9b56-9254-4071-bf87-3241dd65b837/edit?view_items=3GESlM0crcKL&page=0_0&invitationId=inv_b22442b1-b15e-4201-b240-25a7fcb141bc"
+    },
+    "activite_approvisionnement": {
+      "url": "https://lucid.app/lucidchart/5e60142d-b880-4a52-847a-739ef4893038/edit?view_items=o6TPLt9CJ7WXdj%2F48KqEKH8MdaA%3D&page=0_0&invitationId=inv_19c33985-083d-4b8a-8a64-7169d67195a2"
+    },
+    "activite_paiement": {
+      "url": "https://lucid.app/lucidchart/f9ef7fd1-8d18-4288-9708-e005c415c1ca/edit?view_items=~sFS~g-vbfuN&page=0_0&invitationId=inv_fc7f4986-843e-40da-aaa7-e6c5fb7eeec0"
+    },
+    "activite_commande": {
+      "url": "https://lucid.app/lucidchart/abe564f3-4f69-4718-b9f8-8da0a425fe32/edit?viewport_loc=-404%2C-129%2C1232%2C652%2C0_0&invitationId=inv_a3cb7e57-dd2a-4a94-86a9-40c2d6f45ba1"
+    },
+    "cas_utilisation": {
+      "url": "https://lucid.app/lucidchart/274fe89a-f8f9-48cf-9168-fb7b560287d6/edit?view_items=ORFSRitd9_hi&page=0_0&invitationId=inv_0491990e-7a6f-4494-8337-a6267b719be5"
+    }
+  }
+}

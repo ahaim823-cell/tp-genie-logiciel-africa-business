@@ -1,0 +1,11 @@
+controle	resultat
+Stock = somme des mouvements (tous produits)	CONFORME
+Aucun stock négatif	CONFORME
+Une facture par vente validée ou annulée	CONFORME
+TTC = HT + TVA (18 %) sur chaque facture	CONFORME
+HT facture = somme des lignes de la vente	CONFORME
+Statut de facture cohérent avec les paiements	CONFORME
+Aucun paiement supérieur au reste dû	CONFORME
+Numérotation des factures continue (sans trou)	CONFORME
+Somme du CA par commercial = CA total	CONFORME
+Somme des paiements par mode = total encaissé	CONFORME

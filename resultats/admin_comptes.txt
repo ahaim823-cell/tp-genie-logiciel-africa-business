@@ -1,0 +1,14 @@
++----------------+-----------+------------+--------------+------------+
+| compte         | host      | verrouille | expiration_j | echecs_max |
++----------------+-----------+------------+--------------+------------+
+| ach_adjovi     | localhost | N          |           90 | 3          |
+| adm_zinsou     | localhost | N          |           60 | 3          |
+| com_agbossou   | localhost | N          |           90 | 3          |
+| com_dossou     | localhost | N          |           90 | 3          |
+| com_soglo      | localhost | N          |           90 | 3          |
+| cpt_tossou     | localhost | N          |           90 | 3          |
+| dg_hounkpatin  | localhost | N          |           90 | 3          |
+| mag_kpossou    | localhost | N          |           90 | 3          |
+| rh_gbaguidi    | localhost | N          |           90 | 3          |
+| svc_sauvegarde | localhost | N          |            0 | 3          |
++----------------+-----------+------------+--------------+------------+

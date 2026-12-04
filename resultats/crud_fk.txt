@@ -1,0 +1,1 @@
+ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`africa_business_test`.`vente`, CONSTRAINT `fk_vente_client` FOREIGN KEY (`id_client`) REFERENCES `client` (`id_client`) ON DELETE RESTRICT ON UPDATE CASCADE)

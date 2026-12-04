@@ -1,0 +1,99 @@
+%%{init: {"sequence": {"mirrorActors": false}, "themeCSS": ".actor-line { stroke-dasharray: 6 5; }"}}%%
+%% Figure 4 — Diagramme de séquence « un client achète 3 ordinateurs et des souris » (client CL-0003)
+%% Flèche pleine : message synchrone · Flèche pointillée : retour · alt : alternative · loop : répétition
+%% Messages 28 à 35 : une seule transaction (tout ou rien)
+%% Cadre de la figure : sd Vente de 3 ordinateurs et de souris au client CL-0003
+sequenceDiagram
+    autonumber
+    actor C as :Commercial
+    participant IV as :InterfaceVente
+    participant GC as :GestionnaireCompte
+    participant SV as :ServiceVente
+    participant SF as :ServiceFacturation
+    participant BD as :BaseDeDonnees
+
+    Note over IV,BD: Un client se présente pour acheter 3 ordinateurs portables HP ProBook et 3 souris
+
+    C->>IV: seConnecter(login, motDePasse)
+    activate IV
+    IV->>GC: authentifier(login, motDePasse)
+    activate GC
+    GC->>BD: lireCompte(login)
+    activate BD
+    BD-->>GC: compte (empreinte, sel, rôle, actif)
+    deactivate BD
+    alt identifiants valides et compte actif
+        GC-->>IV: session ouverte (rôle COMMERCIAL)
+        IV-->>C: menu « Ventes »
+    else identifiants invalides
+        GC->>BD: incrementerEchecs(login)
+        activate BD
+        deactivate BD
+        GC-->>IV: accès refusé (compte bloqué au 3ᵉ échec)
+        deactivate GC
+    end
+
+    C->>IV: rechercherClient(téléphone)
+    IV->>SV: rechercherClient(téléphone)
+    activate SV
+    SV->>BD: SELECT client WHERE telephone = ?
+    activate BD
+    BD-->>SV: client CL-0003
+    deactivate BD
+    SV-->>IV: fiche client
+    deactivate SV
+
+    C->>IV: sélectionnerProduits(ordinateur, souris)
+    IV->>SV: creerVente(client, commercial)
+    activate SV
+    SV->>BD: INSERT vente (EN_COURS)
+    activate BD
+    BD-->>SV: VTE-2026-00052
+    deactivate BD
+    SV-->>IV: prix et quantités disponibles
+    deactivate SV
+
+    loop pour chaque produit : ordinateur × 3, souris × 3
+        C->>IV: saisirQuantite(produit, quantité)
+        IV->>SV: ajouterLigne(vente, produit, quantité)
+        activate SV
+        SV->>BD: lireStock(produit)
+        activate BD
+        BD-->>SV: quantité en stock
+        deactivate BD
+        alt quantité ≤ stock
+            SV->>BD: INSERT ligne_vente
+            activate BD
+            deactivate BD
+            SV-->>IV: ligne ajoutée (sous-total)
+        else stock insuffisant
+            SV-->>IV: refus « Stock insuffisant »
+            deactivate SV
+        end
+    end
+
+    C->>IV: validerVente()
+    IV->>SV: valider(vente)
+    activate SV
+    SV->>BD: START TRANSACTION, verrouiller les produits
+    activate BD
+    deactivate BD
+    SV->>SV: revérifierStock()
+    SV->>BD: mettreAJourStock(−3, −3) + mouvements SORTIE
+    activate BD
+    deactivate BD
+    SV->>SF: genererFacture(vente)
+    activate SF
+    SF->>SF: calculerMontants() : HT, TVA 18 %, TTC
+    SF->>BD: INSERT facture FAC-2026-00052
+    activate BD
+    deactivate BD
+    SF-->>SV: facture
+    deactivate SF
+    SV->>BD: COMMIT
+    activate BD
+    deactivate BD
+    SV-->>IV: vente VALIDEE + facture
+    deactivate SV
+    IV-->>C: imprimer la facture (1 734 600 FCFA TTC)
+    deactivate IV

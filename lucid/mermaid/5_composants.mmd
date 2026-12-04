@@ -1,0 +1,68 @@
+%% Figure 8 — Diagramme de composants : interface utilisateur, modules métier et base de données
+%% Cadre de la figure : cmp Dispositif de gestion intégré — AFRICA BUSINESS SARL
+%% Légende de la figure : rectangle «component» : module remplaçable · cercle (sucette) : interface fournie · flèche pointillée «use» : dépendance vers une interface · aucun module n'accède directement aux tables d'un autre
+flowchart TB
+        subgraph PRES["Couche présentation"]
+            UI["«component»<br/>Interface utilisateur<br/>application web — écrans par rôle"]
+        end
+        subgraph MET["Couche métier (serveur d'application)"]
+            I1(("IAuthentification"))
+            I2(("IClients"))
+            I3(("IVentes"))
+            I4(("IStock"))
+            I5(("IFacturation"))
+            I6(("IComptabilite"))
+            CPT["«component»<br/>Gestionnaire<br/>de comptes"]
+            CLI["«component»<br/>Gestion<br/>des clients"]
+            VEN["«component»<br/>Gestion<br/>des ventes"]
+            STK["«component»<br/>Gestion<br/>des stocks"]
+            FAC["«component»<br/>Facturation"]
+            CTA["«component»<br/>Comptabilité"]
+        end
+        subgraph DON["Couche données"]
+            ISQL(("ISQL"))
+            ADD["«component»<br/>Accès aux données<br/>requêtes paramétrées, transactions"]
+            BD[("«database»<br/>MySQL 8.0 — africa_business<br/>17 tables · 11 procédures · 6 vues")]
+        end
+
+    %% L'interface utilisateur utilise les six interfaces métier
+    UI -. "«use»" .-> I1
+    UI -.-> I2
+    UI -.-> I3
+    UI -.-> I4
+    UI -.-> I5
+    UI -.-> I6
+
+    %% Interfaces fournies (trait plein, sucette au-dessus du composant)
+    I1 --- CPT
+    I2 --- CLI
+    I3 --- VEN
+    I4 --- STK
+    I5 --- FAC
+    I6 --- CTA
+
+    %% Dépendances entre modules, via l'interface nommée sous la flèche
+    VEN -. "«use»<br/>IClients" .-> CLI
+    VEN -. "«use»<br/>IStock" .-> STK
+    VEN -. "«use» IFacturation : la validation d'une vente génère sa facture" .-> FAC
+    CTA -. "«use»<br/>IFactu." .-> FAC
+
+    %% Accès aux données
+    MET -. "«use» (tous les modules métier)" .-> ISQL
+    %% Liens invisibles : la couche données reste sous la couche métier
+    CPT ~~~ ISQL
+    CTA ~~~ ISQL
+    ISQL --- ADD
+    ADD -. "«use» SQL<br/>TLS 1.3, port 3306" .-> BD
+
+    classDef comp fill:#FFFFFF,stroke:#0B1F3A,stroke-width:1.6px,color:#0B1F3A
+    classDef ui fill:#EAF1FB,stroke:#0B1F3A,stroke-width:1.6px,color:#0B1F3A
+    classDef itf fill:#FFFFFF,stroke:#0B1F3A,stroke-width:1.6px,color:#1F4E79
+    classDef base fill:#EAF1FB,stroke:#0B1F3A,stroke-width:1.6px,color:#0B1F3A
+    class CPT,CLI,VEN,STK,FAC,CTA,ADD comp
+    class UI ui
+    class I1,I2,I3,I4,I5,I6,ISQL itf
+    class BD base
+    style PRES fill:#F4F6FA,stroke:#C9D3DF,stroke-dasharray:6 4
+    style MET fill:#F4F6FA,stroke:#C9D3DF,stroke-dasharray:6 4
+    style DON fill:#F4F6FA,stroke:#C9D3DF,stroke-dasharray:6 4

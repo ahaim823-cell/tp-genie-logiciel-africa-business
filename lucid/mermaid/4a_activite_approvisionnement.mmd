@@ -1,0 +1,50 @@
+flowchart TD
+    i(( ))
+    a1("<i>(Système)</i><br/>Contrôler le stock après<br/>chaque mouvement")
+    q1{"stock ≤ seuil<br/>d'alerte ?"}
+    f1(("⊗"))
+    a2("<i>(Système)</i><br/>Émettre une alerte de<br/>réapprovisionnement")
+    a3("<i>(Agent des achats)</i><br/>Calculer la quantité :<br/>stock cible − stock actuel")
+    a4("<i>(Agent des achats)</i><br/>Gérer une commande<br/>fournisseur ⋔")
+    m1{" "}
+    a5("<i>(Fournisseur)</i><br/>Livrer les produits avec<br/>le bon de livraison")
+    a6("<i>(Magasinier)</i><br/>Réceptionner la livraison")
+    a7("<i>(Magasinier)</i><br/>Contrôler quantités et qualité<br/>par rapport à la commande")
+    q2{"livraison<br/>conforme ?"}
+    a8("<i>(Magasinier)</i><br/>Émettre une réserve, retourner<br/>les articles non conformes")
+    m2{" "}
+    a9("<i>(Magasinier)</i><br/>Enregistrer la réception des<br/>quantités conformes")
+    a10("<i>(Système)</i><br/>Augmenter le stock, tracer<br/>le mouvement ENTREE")
+    q3{"toutes les lignes<br/>sont reçues ?"}
+    a11("<i>(Agent des achats)</i><br/>Statut PARTIELLEMENT_RECUE :<br/>relancer pour le reliquat")
+    a12("<i>(Système)</i><br/>Clôturer la commande<br/>(statut RECUE)")
+    f2(("●"))
+
+    i --> a1 --> q1
+    q1 -->|"[non]"| f1
+    q1 -->|"[oui]"| a2
+    a2 --> a3 --> a4 --> m1
+    m1 --> a5 --> a6 --> a7 --> q2
+    q2 -->|"[non]"| a8
+    q2 -->|"[oui]"| m2
+    a8 --> m2
+    m2 --> a9 --> a10 --> q3
+    q3 -->|"[non]"| a11
+    a11 --> m1
+    q3 -->|"[oui]"| a12
+    a12 --> f2
+
+    classDef achats fill:#EAF1FB,stroke:#1F4E79,stroke-width:1.6px,color:#0B1F3A
+    classDef fournisseur fill:#E8F5EC,stroke:#2E7D4F,stroke-width:1.6px,color:#0B1F3A
+    classDef magasinier fill:#FDEEE3,stroke:#B5651D,stroke-width:1.6px,color:#0B1F3A
+    classDef systeme fill:#EEF0F4,stroke:#4A5568,stroke-width:1.6px,color:#0B1F3A
+    classDef losange fill:#FFF4D6,stroke:#C9A227,stroke-width:1.6px,color:#0B1F3A
+    classDef debut fill:#0B1F3A,stroke:#0B1F3A,color:#ffffff
+    classDef fin fill:#ffffff,stroke:#0B1F3A,stroke-width:3px,color:#0B1F3A
+    class a3,a4,a11 achats
+    class a5 fournisseur
+    class a6,a7,a8,a9 magasinier
+    class a1,a2,a10,a12 systeme
+    class q1,q2,q3,m1,m2 losange
+    class i debut
+    class f1,f2 fin

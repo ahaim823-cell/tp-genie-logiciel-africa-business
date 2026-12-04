@@ -1,0 +1,74 @@
+flowchart LR
+    EMP["«acteur» {abstrait}<br/><b>Employé</b>"]
+    DG["«acteur»<br/><b>Directeur général</b>"]
+    CPTB["«acteur»<br/><b>Comptable</b>"]
+    COM["«acteur»<br/><b>Commercial</b>"]
+    MAG["«acteur»<br/><b>Magasinier</b>"]
+    ACH["«acteur»<br/><b>Agent des achats</b>"]
+    RH["«acteur»<br/><b>Responsable RH</b>"]
+    ADM["«acteur»<br/><b>Administrateur BD</b>"]
+
+    subgraph SYS["Dispositif de gestion intégré — AFRICA BUSINESS SARL"]
+        AUTH(["S'authentifier"])
+        ETA(["Consulter les états de gestion"])
+        REC(["Consulter les recettes"])
+        IMP(["Suivre les impayés"])
+        PAI(["Enregistrer un paiement"])
+        CLI(["Gérer les clients"])
+        VEN(["Enregistrer une vente"])
+        ANN(["Annuler une vente"])
+        FAC(["Gérer une facture"])
+        STK(["Vérifier le stock"])
+        MAJ(["Mettre à jour le stock"])
+        PRO(["Gérer les produits"])
+        APP(["Approvisionner le stock"])
+        CDE(["Gérer une commande fournisseur"])
+        FOU(["Gérer les fournisseurs"])
+        EMPL(["Gérer les employés"])
+        CPT(["Gérer les comptes et les droits"])
+        SAU(["Sauvegarder et restaurer la base"])
+    end
+
+    EMP ---|"◁ généralisation"| DG
+    EMP ---|"◁ généralisation"| CPTB
+    EMP ---|"◁ généralisation"| COM
+    EMP ---|"◁ généralisation"| MAG
+    EMP ---|"◁ généralisation"| ACH
+    EMP ---|"◁ généralisation"| RH
+    EMP ---|"◁ généralisation"| ADM
+    EMP ---- AUTH
+
+    DG --- ETA
+    DG --- REC
+    CPTB --- REC
+    CPTB --- IMP
+    CPTB --- PAI
+    COM --- CLI
+    COM --- VEN
+    COM --- ANN
+    MAG --- PRO
+    MAG --- APP
+    ACH --- CDE
+    ACH --- FOU
+    RH --- EMPL
+    ADM --- CPT
+    ADM --- SAU
+
+    PAI -. "«extend»<br/>[le client règle au comptoir]" .-> FAC
+    VEN -. "«include»" .-> FAC
+    VEN -. "«include»" .-> STK
+    VEN -. "«include»" .-> MAJ
+    APP -. "«include»" .-> MAJ
+    CDE -. "«extend»<br/>[stock ≤ seuil d'alerte]" .-> APP
+
+    classDef acteur fill:#FFFFFF,stroke:#1F3A5F,stroke-width:2px,color:#1F3A5F
+    classDef abstrait fill:#FFFFFF,stroke:#1F3A5F,stroke-width:2px,stroke-dasharray:5 3,color:#1F3A5F,font-style:italic
+    classDef cas fill:#FFFFFF,stroke:#1F3A5F,stroke-width:1.5px,color:#0B1F3A
+    classDef inclus fill:#E8F0FA,stroke:#2E6DB4,stroke-width:1.5px,color:#1F3A5F
+    classDef cle fill:#1F3A5F,stroke:#1F3A5F,color:#FFFFFF
+    class DG,CPTB,COM,MAG,ACH,RH,ADM acteur
+    class EMP abstrait
+    class ETA,REC,IMP,PAI,CLI,ANN,PRO,APP,CDE,FOU,EMPL,CPT,SAU cas
+    class AUTH,FAC,STK,MAJ inclus
+    class VEN cle
+    style SYS fill:#F6F8FB,stroke:#1F3A5F,stroke-width:2px

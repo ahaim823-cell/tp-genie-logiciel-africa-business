@@ -1,0 +1,6 @@
+reference	designation	quantite_stock	seuil_alerte	alerte
+IMP-MFP-01	Imprimante multifonction Epson EcoTank L3250	0	3	RUPTURE
+MOB-FAU-01	Fauteuil de bureau ergonomique	0	2	RUPTURE
+PER-CAS-01	Casque micro USB pour visioconférence	2	5	A_COMMANDER
+IMP-LAS-01	Imprimante laser HP LaserJet M111w	3	3	A_COMMANDER
+PER-WEB-01	Webcam HD 1080p avec micro	5	5	A_COMMANDER

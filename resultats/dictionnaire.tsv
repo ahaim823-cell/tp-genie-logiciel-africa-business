@@ -1,0 +1,116 @@
+categorie	id_categorie	smallint unsigned	NO	PRI	
+categorie	libelle	varchar(60)	NO	UNI	
+client	id_client	int unsigned	NO	PRI	
+client	code_client	varchar(12)	NO	UNI	
+client	type_client	enum('PARTICULIER','ENTREPRISE')	NO		
+client	nom	varchar(100)	NO	MUL	
+client	prenoms	varchar(80)	YES		
+client	telephone	varchar(20)	NO	UNI	
+client	email	varchar(100)	YES		
+client	adresse	varchar(120)	YES		
+client	ifu	char(13)	YES	UNI	
+client	date_creation	date	NO		
+commande_fournisseur	id_commande	int unsigned	NO	PRI	
+commande_fournisseur	numero	varchar(20)	NO	UNI	
+commande_fournisseur	date_commande	date	NO		
+commande_fournisseur	date_prevue	date	YES		
+commande_fournisseur	statut	enum('BROUILLON','ENVOYEE','PARTIELLEMENT_RECUE','RECUE','ANNULEE')	NO		
+commande_fournisseur	id_fournisseur	int unsigned	NO	MUL	fournisseur.id_fournisseur
+commande_fournisseur	id_employe	int unsigned	NO	MUL	employe.id_employe
+compte_utilisateur	id_compte	int unsigned	NO	PRI	
+compte_utilisateur	login	varchar(30)	NO	UNI	
+compte_utilisateur	mot_de_passe_hash	char(64)	NO		
+compte_utilisateur	sel	char(32)	NO		
+compte_utilisateur	role	enum('DIRECTEUR','COMMERCIAL','ACHETEUR','MAGASINIER','COMPTABLE','RH','ADMINISTRATEUR')	NO		
+compte_utilisateur	actif	tinyint(1)	NO		
+compte_utilisateur	echecs_connexion	tinyint unsigned	NO		
+compte_utilisateur	derniere_connexion	datetime	YES		
+compte_utilisateur	id_employe	int unsigned	NO	UNI	employe.id_employe
+employe	id_employe	int unsigned	NO	PRI	
+employe	matricule	varchar(12)	NO	UNI	
+employe	nom	varchar(50)	NO		
+employe	prenoms	varchar(80)	NO		
+employe	adresse	varchar(120)	NO		
+employe	telephone	varchar(20)	NO	UNI	
+employe	email	varchar(100)	YES		
+employe	fonction	varchar(60)	NO		
+employe	date_embauche	date	NO		
+employe	actif	tinyint(1)	NO		
+employe	id_service	smallint unsigned	NO	MUL	service.id_service
+facture	id_facture	int unsigned	NO	PRI	
+facture	numero	varchar(20)	NO	UNI	
+facture	date_facture	datetime	NO		
+facture	date_echeance	date	NO		
+facture	montant_ht	decimal(14,2)	NO		
+facture	taux_tva	decimal(5,2)	NO		
+facture	montant_tva	decimal(14,2)	NO		
+facture	montant_ttc	decimal(14,2)	NO		
+facture	statut	enum('IMPAYEE','PARTIELLEMENT_PAYEE','PAYEE','ANNULEE')	NO	MUL	
+facture	id_vente	int unsigned	NO	UNI	vente.id_vente
+fournir	id_fournisseur	int unsigned	NO	PRI	fournisseur.id_fournisseur
+fournir	id_produit	int unsigned	NO	PRI	produit.id_produit
+fournir	prix_fournisseur	decimal(12,2)	NO		
+fournir	delai_livraison_j	tinyint unsigned	NO		
+fournisseur	id_fournisseur	int unsigned	NO	PRI	
+fournisseur	raison_sociale	varchar(100)	NO	UNI	
+fournisseur	contact	varchar(80)	NO		
+fournisseur	telephone	varchar(20)	NO		
+fournisseur	email	varchar(100)	YES		
+fournisseur	adresse	varchar(120)	NO		
+fournisseur	pays	varchar(40)	NO		
+journal_audit	id_journal	bigint unsigned	NO	PRI	
+journal_audit	date_action	datetime(3)	NO		
+journal_audit	utilisateur	varchar(80)	NO		
+journal_audit	action	enum('INSERT','UPDATE','DELETE')	NO		
+journal_audit	table_cible	varchar(40)	NO		
+journal_audit	id_cible	varchar(40)	NO		
+journal_audit	detail	varchar(255)	YES		
+ligne_commande	id_commande	int unsigned	NO	PRI	commande_fournisseur.id_commande
+ligne_commande	id_produit	int unsigned	NO	PRI	produit.id_produit
+ligne_commande	quantite_commandee	int unsigned	NO		
+ligne_commande	quantite_recue	int unsigned	NO		
+ligne_commande	prix_unitaire	decimal(12,2)	NO		
+ligne_vente	id_vente	int unsigned	NO	PRI	vente.id_vente
+ligne_vente	id_produit	int unsigned	NO	PRI	produit.id_produit
+ligne_vente	quantite	int unsigned	NO		
+ligne_vente	prix_unitaire	decimal(12,2)	NO		
+ligne_vente	taux_remise	decimal(5,2)	NO		
+mouvement_stock	id_mouvement	bigint unsigned	NO	PRI	
+mouvement_stock	date_mouvement	datetime	NO		
+mouvement_stock	type_mouvement	enum('ENTREE','SORTIE','AJUSTEMENT')	NO		
+mouvement_stock	quantite	int	NO		
+mouvement_stock	stock_apres	int unsigned	NO		
+mouvement_stock	motif	varchar(120)	NO		
+mouvement_stock	id_produit	int unsigned	NO	MUL	produit.id_produit
+mouvement_stock	id_employe	int unsigned	NO	MUL	employe.id_employe
+mouvement_stock	id_vente	int unsigned	YES	MUL	vente.id_vente
+mouvement_stock	id_commande	int unsigned	YES	MUL	commande_fournisseur.id_commande
+paiement	id_paiement	int unsigned	NO	PRI	
+paiement	date_paiement	datetime	NO	MUL	
+paiement	montant	decimal(14,2)	NO		
+paiement	mode_paiement	enum('ESPECES','MOBILE_MONEY','CHEQUE','VIREMENT','CARTE')	NO		
+paiement	reference	varchar(40)	YES		
+paiement	id_facture	int unsigned	NO	MUL	facture.id_facture
+paiement	id_employe	int unsigned	NO	MUL	employe.id_employe
+produit	id_produit	int unsigned	NO	PRI	
+produit	reference	varchar(20)	NO	UNI	
+produit	designation	varchar(120)	NO	MUL	
+produit	prix_achat	decimal(12,2)	NO		
+produit	prix_vente	decimal(12,2)	NO		
+produit	quantite_stock	int unsigned	NO		
+produit	seuil_alerte	int unsigned	NO		
+produit	actif	tinyint(1)	NO		
+produit	id_categorie	smallint unsigned	NO	MUL	categorie.id_categorie
+sequence_document	code_document	char(3)	NO	PRI	
+sequence_document	annee	smallint	NO	PRI	
+sequence_document	dernier_numero	int unsigned	NO		
+service	id_service	smallint unsigned	NO	PRI	
+service	code_service	varchar(10)	NO	UNI	
+service	libelle	varchar(60)	NO		
+service	responsabilites	varchar(150)	NO		
+vente	id_vente	int unsigned	NO	PRI	
+vente	numero	varchar(20)	NO	UNI	
+vente	date_vente	datetime	NO	MUL	
+vente	statut	enum('EN_COURS','VALIDEE','ANNULEE')	NO	MUL	
+vente	id_client	int unsigned	NO	MUL	client.id_client
+vente	id_employe	int unsigned	NO	MUL	employe.id_employe
